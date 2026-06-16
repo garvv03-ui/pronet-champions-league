@@ -166,7 +166,10 @@ interface NotificationItemProps {
 }
 
 function NotificationItem({ notification, onMarkAsRead, onDelete }: NotificationItemProps) {
-  const icon = NOTIFICATION_ICONS[notification.type] ?? '🔔'
+  const Icon =
+  NOTIFICATION_ICONS[
+    notification.type as keyof typeof NOTIFICATION_ICONS
+  ] ?? NOTIFICATION_ICONS.default
 
   const typeColorMap: Record<string, string> = {
     activity_approved: 'bg-green-50 dark:bg-green-900/10 hover:bg-green-100/80 dark:hover:bg-green-900/20',
@@ -202,7 +205,7 @@ function NotificationItem({ notification, onMarkAsRead, onDelete }: Notification
             : 'bg-white dark:bg-gray-900 shadow-sm'
         )}
       >
-        {icon}
+        <Icon className="h-4 w-4" />
       </div>
 
       {/* Content */}

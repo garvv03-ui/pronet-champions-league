@@ -39,7 +39,7 @@ export async function GET(request: Request) {
     }
 
     if (reportType === 'activities') {
-      const query = supabase
+    let  query = supabase
         .from('activities')
         .select(`
           id, activity_type, status, points_awarded, description,
@@ -76,7 +76,7 @@ export async function GET(request: Request) {
     }
 
     if (reportType === 'points') {
-      const query = supabase
+      let query = supabase
         .from('points_ledger')
         .select(`
           id, points, balance_after, description, transaction_type, created_at,

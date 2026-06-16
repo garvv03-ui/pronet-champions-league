@@ -1,8 +1,14 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-export async function updateSession(request: NextRequest) {
-  let response = NextResponse.next({
+export async function updateSession(
+  request: NextRequest
+): Promise<{
+  supabase: ReturnType<typeof createServerClient>
+  user: unknown
+  supabaseResponse: NextResponse
+}> {
+  const response = NextResponse.next({
     request,
   })
 
@@ -14,20 +20,28 @@ export async function updateSession(request: NextRequest) {
         getAll() {
           return request.cookies.getAll()
         },
-        setAll(cookiesToSet) {
+        setAll(
+          cookiesToSet: Array<{
+            name: string
+            value: string
+            options?: Record<string, unknown>
+          }>
+        ) {
           cookiesToSet.forEach(({ name, value, options }) => {
-            response.cookies.set(name, value, options)
+            response.cookies.set(name, value, options as never)
           })
         },
       },
     }
   )
 
-  await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
 
   return {
     supabase,
-    user: (await supabase.auth.getUser()).data.user,
+    user,
     supabaseResponse: response,
   }
 }

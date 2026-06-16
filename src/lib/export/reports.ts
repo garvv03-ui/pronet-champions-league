@@ -2,7 +2,16 @@ import * as XLSX from 'xlsx'
 import { saveAs } from 'file-saver'
 import jsPDF from 'jspdf'
 import autoTable from 'jspdf-autotable'
-import type { ExportColumn } from '@/types'
+export interface ExportColumn {
+  key: string
+  header: string
+  label?: string
+  width?: number
+  formatter?: (
+    value: unknown,
+    row?: Record<string, unknown>
+  ) => string
+}
 import { formatDateTime } from '@/lib/utils'
 import { APP_NAME } from '@/constants'
 

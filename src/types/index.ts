@@ -110,10 +110,11 @@ export interface MemberBadge {
   earned_at: string
 }
 
+
 export interface Notification {
   id: string
   member_id: string
-  type: string
+  type: NotificationType
   title: string
   message: string
   is_read: boolean
@@ -138,7 +139,7 @@ export interface AuditLog {
   id: string
   actor_id: string | null
   actor_email: string | null
-  action: string
+  action: AuditAction
   resource_type: string
   resource_id: string | null
   old_values: Record<string, unknown> | null
@@ -168,4 +169,203 @@ export interface AdminDashboardStats {
   rejected_activities: number
   total_points_awarded: number
   total_rewards_unlocked: number
+}
+
+export interface LeaderboardEntry {
+  id: string
+  full_name: string
+  email?: string
+  profile_picture?: string | null
+  team_name?: string | null
+  current_rank?: string | null
+  total_points: number
+  approved_activities?: number
+
+  rank?: number
+  rank_position?: number
+}
+
+export interface TeamRanking {
+  team_name: string
+  total_points: number
+  member_count: number
+  avg_points: number
+  rank: number
+}
+
+export type BadgeType =
+  | 'FIRST_ACTIVITY'
+  | 'FIVE_ACTIVITIES'
+  | 'TEN_ACTIVITIES'
+  | 'TWENTY_FIVE_ACTIVITIES'
+  | 'FIFTY_ACTIVITIES'
+  | 'HUNDRED_ACTIVITIES'
+  | 'FIRST_APPROVAL'
+  | 'STREAK_7_DAYS'
+  | 'STREAK_30_DAYS'
+  | 'TOP_10_LEADERBOARD'
+  | 'TOP_3_LEADERBOARD'
+  | 'LEADERBOARD_CHAMPION'
+  | 'GOA_QUALIFIER'
+  | 'LAUNCH_EVENT_QUALIFIER'
+  | 'ASIAN_TOUR_QUALIFIER'
+  | 'SOCIAL_MEDIA_STAR'
+  | 'TEAM_PLAYER'
+  | 'RANK_ACHIEVER'
+  | 'EARLY_BIRD'
+  | 'CONSISTENCY_KING'
+
+
+export type AuditAction =
+  | 'login'
+  | 'logout'
+  | 'activity_submitted'
+  | 'activity_approved'
+  | 'activity_rejected'
+  | 'points_awarded'
+  | 'points_deducted'
+  | 'user_created'
+  | 'user_updated'
+  | 'user_deleted'
+  | 'role_changed'
+  | 'profile_updated'
+  | 'export_generated'
+  | 'reward_unlocked'
+  | 'badge_awarded'
+  | 'notification_sent'
+
+  export type ExportFormat =
+  | 'csv'
+  | 'xlsx'
+  | 'pdf'
+  | 'json'
+
+
+ // =========================
+// COMMON FILTERS
+// =========================
+
+export interface ActivityFilters {
+  status?: SubmissionStatus
+  activity_type?: ActivityType
+  member_id?: string
+  start_date?: string
+  end_date?: string
+  search?: string
+}
+
+export interface PaginationParams {
+  page?: number
+  pageSize?: number
+}
+
+export interface PaginatedResponse<T> {
+  data: T[]
+  total: number
+  page: number
+  pageSize: number
+  totalPages: number
+}
+
+export interface ApiResponse<T = unknown> {
+  success?: boolean
+  data?: T
+  error?: string
+}
+
+// =========================
+// POINTS LEDGER
+// =========================
+
+export type PointsTransactionType =
+  | 'credit'
+  | 'debit'
+
+export interface PointsLedger {
+  id: string
+  member_id: string
+  points: number
+  transaction_type: PointsTransactionType
+  description: string | null
+  reference_id?: string | null
+  activity_id?: string | null
+  created_at: string
+
+  member?: Profile
+}
+
+
+
+// =========================
+// LEADERBOARD
+// =========================
+
+export interface LeaderboardFilters {
+  team_name?: string
+  rank?: string
+  search?: string
+}
+
+// =========================
+// NOTIFICATIONS
+// =========================
+
+export type NotificationType =
+  | 'system_announcement'
+  | 'activity_approved'
+  | 'activity_rejected'
+  | 'reward_unlocked'
+  | 'badge_earned'
+  | 'rank_upgrade'
+  | 'points_updated'
+  | 'leaderboard_change'
+
+// =========================
+// DASHBOARD
+// =========================
+
+export interface DashboardStats {
+  total_members: number
+  active_members: number
+  pending_activities: number
+  approved_activities: number
+  rejected_activities: number
+  total_points_awarded: number
+  total_rewards_unlocked: number
+}
+
+// =========================
+// BADGES
+// =========================
+
+export interface BadgeWithEarned extends Badge {
+  is_earned: boolean
+  earned_at?: string | null
+}
+
+// =========================
+// ANALYTICS
+// =========================
+
+export interface PointsOverTimeData {
+  date: string
+  points: number
+  activities: number
+}
+
+export interface ActivityBreakdownData {
+  activity_type: ActivityType
+  count: number
+  points: number
+}
+
+// =========================
+// AUDIT
+// =========================
+
+export interface AuditLogFilters {
+  action?: AuditAction
+  actor_id?: string
+  start_date?: string
+  end_date?: string
 }

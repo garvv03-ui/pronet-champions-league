@@ -32,12 +32,23 @@ const ACTION_COLOR_MAP: Record<string, string> = {
   reward_unlocked: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
   profile_updated: 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400',
 }
-
 const AUDIT_ACTIONS: AuditAction[] = [
-  'login', 'logout', 'activity_submitted', 'activity_approved',
-  'activity_rejected', 'points_awarded', 'points_deducted', 'user_created',
-  'user_updated', 'user_deleted', 'role_changed', 'profile_updated',
-  'export_generated', 'reward_unlocked', 'badge_awarded',
+  'login',
+  'logout',
+  'activity_submitted',
+  'activity_approved',
+  'activity_rejected',
+  'points_awarded',
+  'points_deducted',
+  'user_created',
+  'user_updated',
+  'user_deleted',
+  'role_changed',
+  'profile_updated',
+  'export_generated',
+  'reward_unlocked',
+  'badge_awarded',
+  'notification_sent',
 ]
 
 interface AuditLogProps {

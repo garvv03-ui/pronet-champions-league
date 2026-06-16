@@ -22,7 +22,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Loader2, Bell, Send, CheckCircle2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
-import type { NotificationType } from '@/types'
+
 
 const notificationSchema = z.object({
   title: z.string().min(3).max(100),
@@ -42,13 +42,13 @@ const notificationSchema = z.object({
 
 type FormValues = z.infer<typeof notificationSchema>
 
+type NotificationType = FormValues['type']
 const NOTIFICATION_TYPES: { value: NotificationType; label: string }[] = [
   { value: 'system_announcement', label: 'System Announcement' },
   { value: 'points_updated', label: 'Points Update' },
   { value: 'leaderboard_change', label: 'Leaderboard Change' },
   { value: 'rank_upgrade', label: 'Rank Upgrade' },
 ]
-
 export default function AdminNotificationsPage() {
   const [isSending, setIsSending] = useState(false)
   const [lastSent, setLastSent] = useState<{ title: string; count: number } | null>(null)
@@ -116,7 +116,7 @@ export default function AdminNotificationsPage() {
                 <Label>Notification Type</Label>
                 <Select
                   defaultValue="system_announcement"
-                  onValueChange={(v) => setValue('type', v as NotificationType)}
+onValueChange={(v) => setValue('type', v as FormValues['type'])}
                 >
                   <SelectTrigger>
                     <SelectValue />

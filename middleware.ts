@@ -10,7 +10,10 @@ const ADMIN_ROUTES = ['/admin']
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  const { supabaseResponse, user } = await updateSession(request)
+ const session = await updateSession(request)
+
+const supabaseResponse = session.supabaseResponse
+const user = session.user as { id: string } | null
 
   // If no user and trying to access protected routes
   if (!user) {
